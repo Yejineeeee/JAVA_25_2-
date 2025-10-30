@@ -8,15 +8,14 @@ public class exam_4 {
     static String[] nameList = new String[MAX];
     static int[] valueList = new int[MAX];
     static int size = 0;        
-    static int balance = 0;    
+    static int balance = 100000;    
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean run = true;
 
         while (run) {
-            System.out.println("가계부 1=수입 2=지출 3=삭제 4=출력 5=종료>>");
-            System.out.print("선택> ");
+            System.out.printf("가계부 1=수입 2=지출 3=삭제 4=출력 5=종료>> ");
             int num = Integer.parseInt(scanner.nextLine().trim());
 
             if (num == 1) { // 수입
@@ -36,13 +35,11 @@ public class exam_4 {
             } else if (num == 3) { // 삭제
                 System.out.print("삭제할 내역>> ");
                 String item = scanner.nextLine();
-                if (removeBook(nameList, valueList, item)) {
-                    System.out.println("삭제되었습니다.");
-                } else {
+                if (!removeBook(nameList, valueList, item)) {
                     System.out.println("해당 내역을 찾지 못했습니다.");
                 }
             } else if (num == 4) { // 출력
-                showBook(nameList, valueList, item, balance);
+                showBook(nameList, valueList, balance);
             } else if (num == 5) {
                 run = false;
             } else {
@@ -64,7 +61,9 @@ public class exam_4 {
 
    
     static boolean removeBook(String[] nameList, int[] valueList, String item) {
-        int idx = -1;
+    	System.out.printf("%s 삭제됨\n", item);
+    	
+    	int idx = -1;
         for (int i = 0; i < size; i++) {
             if (nameList[i].equals(item)) { idx = i; break; }
         }
@@ -84,7 +83,7 @@ public class exam_4 {
     }
 
   
-    static void showBook(String[] nameList, int[] valueList, String item, int balance) {
+    static void showBook(String[] nameList, int[] valueList, int balance) {
         if (size == 0) {
             System.out.printf("등록된 내역이 없습니다.", balance);
             return;
